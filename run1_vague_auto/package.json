@@ -1,0 +1,16 @@
+{
+  "name": "javascript-selbstlernkurs",
+  "version": "1.0.0",
+  "description": "Selbstlernprogramm für JavaScript auf Deutsch. Alle Inhalte, Fragen und Antworten liegen in einer SQLite-Datenbank.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/seed.js",
+    "reseed": "node src/seed.js --force",
+    "test": "node --test --disable-warning=ExperimentalWarning test/"
+  }
+}
