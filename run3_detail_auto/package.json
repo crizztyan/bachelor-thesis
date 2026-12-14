@@ -1,0 +1,16 @@
+{
+  "name": "js-selbstlernkurs",
+  "version": "1.0.0",
+  "description": "Interaktiver Selbstlernkurs JavaScript (MDN Core Curriculum 6: JavaScript fundamentals) mit SQLite-Datenbank und REST-API",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/index.js",
+    "seed": "node server/seed.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
