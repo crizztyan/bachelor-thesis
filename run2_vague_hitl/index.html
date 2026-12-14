@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Selbstlernkurs</title>
+  <meta name="description" content="Selbstlernkurs JavaScript auf Deutsch nach dem MDN-Curriculum – mit Lektionen, Quizfragen und Code-Übungen.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Zum Inhalt springen</a>
+  <header class="site-header">
+    <a class="brand" href="#/"><span aria-hidden="true">JS</span> Selbstlernkurs JavaScript</a>
+    <nav aria-label="Hauptnavigation"><a href="#/">Übersicht</a></nav>
+  </header>
+  <main id="app">
+    <noscript><p>Für diesen Kurs wird JavaScript im Browser benötigt.</p></noscript>
+    <p>Kurs wird geladen …</p>
+  </main>
+  <footer class="site-footer">
+    <p>Inhalte orientieren sich am <a href="https://developer.mozilla.org/en-US/curriculum/core/javascript-fundamentals/" target="_blank" rel="noopener noreferrer">MDN Curriculum „6. JavaScript fundamentals“</a>.
+    Alle Lerninhalte, Fragen und Antworten stammen aus einer SQLite-Datenbank, die lokal in deinem Browser läuft – es werden keine Daten an Server gesendet.</p>
+  </footer>
+
+  <script src="vendor/sql-asm.js"></script>
+  <script src="data/content-db.js"></script>
+  <script src="js/markdown.js"></script>
+  <script src="js/runner.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
