@@ -103,6 +103,7 @@ return __out;`
       return { error: `${e && e.name ? e.name : 'Error'}: ${e && e.message ? e.message : e}`, logs, results: [] };
     }
 
+    await new Promise((r) => realSetTimeout(r, 0)); // laufende Promise-Ketten zu Ende arbeiten lassen
     const start = Date.now();
     while (pending > 0 && Date.now() - start < 3000) await new Promise((r) => realSetTimeout(r, 20));
 

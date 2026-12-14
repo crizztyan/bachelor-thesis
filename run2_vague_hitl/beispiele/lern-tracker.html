@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mein Lern-Tracker</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
+    .erledigt { text-decoration: line-through; color: gray; }
+    li { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Mein Lern-Tracker</h1>
+  <p id="status" aria-live="polite"></p>
+
+  <form id="neue-aufgabe">
+    <label for="titel">Neue Aufgabe</label>
+    <input id="titel" type="text">
+    <button type="submit">Hinzufügen</button>
+  </form>
+
+  <ul id="aufgabenliste"></ul>
+
+  <script>
+    const speicherSchluessel = 'lern-tracker';
+
+    function ladeAufgaben() {
+      try {
+        return JSON.parse(localStorage.getItem(speicherSchluessel)) || [];
+      } catch (fehler) {
+        console.error('Gespeicherte Daten sind beschädigt', fehler);
+        return [];
+      }
+    }
+
+    function speichereAufgaben(aufgaben) {
+      localStorage.setItem(speicherSchluessel, JSON.stringify(aufgaben));
+    }
+
+    function berechneFortschritt(erledigt, gesamt) {
+      if (gesamt === 0) {
+        return 0;
+      }
+      return Math.round(erledigt / gesamt * 100);
+    }
+
+    const aufgaben = ladeAufgaben();
+    const formular = document.querySelector('#neue-aufgabe');
+    const eingabe = document.querySelector('#titel');
+    const liste = document.querySelector('#aufgabenliste');
+    const status = document.querySelector('#status');
+
+    function zeigeAn() {
+      liste.textContent = '';
+      for (let i = 0; i < aufgaben.length; i++) {
+        const eintrag = document.createElement('li');
+        eintrag.textContent = aufgaben[i].titel;
+        eintrag.setAttribute('data-index', i);
+        if (aufgaben[i].erledigt) {
+          eintrag.classList.add('erledigt');
+        }
+        liste.appendChild(eintrag);
+      }
+      const erledigt = aufgaben.filter((aufgabe) => aufgabe.erledigt).length;
+      const prozent = berechneFortschritt(erledigt, aufgaben.length);
+      status.textContent = `${erledigt} von ${aufgaben.length} Aufgaben erledigt (${prozent} %)`;
+    }
+
+    formular.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (eingabe.value === '') {
+        return;
+      }
+      aufgaben.push({ titel: eingabe.value, erledigt: false });
+      eingabe.value = '';
+      speichereAufgaben(aufgaben);
+      zeigeAn();
+    });
+
+    liste.addEventListener('click', (event) => {
+      const eintrag = event.target.closest('li');
+      if (!eintrag) {
+        return;
+      }
+      const aufgabe = aufgaben[Number(eintrag.getAttribute('data-index'))];
+      aufgabe.erledigt = !aufgabe.erledigt;
+      speichereAufgaben(aufgaben);
+      zeigeAn();
+    });
+
+    zeigeAn();
+  </script>
+</body>
+</html>
