@@ -1,0 +1,14 @@
+{
+  "name": "js-selbstlernkurs",
+  "version": "1.0.0",
+  "description": "Interaktiver Selbstlernkurs für JavaScript (Deutsch) auf Basis des MDN-Kerncurriculums – SQLite-Backend, Vanilla-JS-Frontend.",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server/index.js",
+    "validate": "node scripts/validate-content.js",
+    "test": "node --test test/",
+    "build": "node scripts/build-sea.js"
+  }
+}

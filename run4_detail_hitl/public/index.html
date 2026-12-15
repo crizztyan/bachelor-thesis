@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>JavaScript lernen – Selbstlernkurs</title>
+  <meta name="description" content="Interaktiver deutschsprachiger Selbstlernkurs zu JavaScript-Grundlagen nach dem MDN-Lehrplan.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/" aria-label="JS-Lernpfad – zur Übersicht">
+        <span class="brand-mark" aria-hidden="true">JS</span>
+        <span class="brand-name">Lernpfad</span>
+      </a>
+      <nav aria-label="Hauptnavigation" class="header-nav">
+        <a href="#/" class="nav-link">Übersicht</a>
+        <button id="theme-toggle" class="btn btn-small" type="button" aria-pressed="false">
+          <span id="theme-label">Dunkles Design</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container" tabindex="-1">
+    <p class="muted" id="loading">Lade …</p>
+  </main>
+  <div id="announcer" class="visually-hidden" role="status" aria-live="polite"></div>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Lehrplan: <a href="https://developer.mozilla.org/en-US/curriculum/core/javascript-fundamentals/" target="_blank" rel="noopener noreferrer">MDN Curriculum – 6. JavaScript fundamentals<span class="visually-hidden"> (öffnet in neuem Tab)</span></a>.
+      Alle Inhalte sind eigens für diesen Kurs verfasst. Dein Fortschritt wird anonym gespeichert.</p>
+    </div>
+  </footer>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
