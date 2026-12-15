@@ -5,7 +5,7 @@ import { gradeAnswer } from '../server/grading.js';
 
 // ONLY=slug1,slug2 prüft nur einzelne Einheiten (praktisch beim Schreiben neuer Inhalte).
 const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
-const modules = (await loadContent()).filter((m) => !only || only.includes(m.slug));
+const modules = await loadContent(undefined, { only });
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
 // Simuliert die Test-Umgebung des Browsers (public/runner/exec.js) in Node.

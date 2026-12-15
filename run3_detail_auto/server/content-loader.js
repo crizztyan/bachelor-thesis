@@ -85,11 +85,12 @@ function normalizeQuestion(raw, slug, index) {
   return q;
 }
 
-export async function loadContent(dir = CONTENT_DIR) {
+export async function loadContent(dir = CONTENT_DIR, { only = null } = {}) {
   const lessonDir = path.join(dir, 'lessons');
   const files = fs.readdirSync(lessonDir).filter((f) => f.endsWith('.md')).sort();
   const modules = [];
   for (const file of files) {
+    if (only && !only.some((slug) => file.replace(/^\d+-/, '').replace(/\.md$/, '') === slug)) continue;
     const { meta, body } = parseFrontmatter(fs.readFileSync(path.join(lessonDir, file), 'utf8'), file);
     const quizFile = path.join(dir, 'quizzes', file.replace(/\.md$/, '.js'));
     if (!fs.existsSync(quizFile)) throw new Error(`Quiz-Datei fehlt fuer ${file}`);

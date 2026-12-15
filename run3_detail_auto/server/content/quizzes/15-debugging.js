@@ -1,0 +1,142 @@
+import { L } from '../helpers.js';
+
+export default [
+  {
+    type: 'single',
+    prompt: 'Dein Programm läuft ohne Fehlermeldung, gibt aber ein falsches Ergebnis aus: Die Anzahl der erledigten Aufgaben stimmt nicht. Um welche Art von Fehler handelt es sich?',
+    options: [
+      ['Um einen Syntaxfehler.'],
+      ['Um einen Laufzeitfehler, der eine Fehlermeldung auslöst.'],
+      ['Um einen Logikfehler.', true],
+      ['Um einen Netzwerkfehler.'],
+    ],
+    explanation: 'Bei einem Logikfehler ist der Code formal korrekt und läuft durch, liefert aber ein falsches Ergebnis. Der Browser meldet deshalb nichts. Syntax- und Laufzeitfehler erkennst du dagegen an einer Fehlermeldung.',
+  },
+  {
+    type: 'single',
+    prompt: L(
+      'Du siehst diese Fehlermeldung:',
+      '',
+      '```text',
+      "TypeError: Cannot read properties of undefined (reading 'titel')",
+      '```',
+      '',
+      'Was bedeutet sie?',
+    ),
+    options: [
+      ['Eine schließende Klammer fehlt im Code.'],
+      ['Eine Variable wurde nie deklariert.'],
+      ['Du greifst auf `.titel` eines Wertes zu, der `undefined` ist.', true],
+      ['Der Server hat nicht geantwortet.'],
+    ],
+    explanation: 'Die Meldung sagt: Der Wert vor dem Punkt ist `undefined`, deshalb kann die Eigenschaft `titel` nicht gelesen werden. Eine fehlende Klammer wäre ein `SyntaxError`, eine unbekannte Variable ein `ReferenceError`.',
+  },
+  {
+    type: 'open',
+    prompt: 'Mit welcher Funktionstaste öffnest du in den meisten Browsern unter Windows und Linux die Entwicklerwerkzeuge? Antworte mit dem Namen der Taste.',
+    accepted: ['F12'],
+    regex: [],
+    solution: 'F12',
+    explanation: 'Mit `F12` (oder `Strg + Umschalt + I`) öffnest du die Entwicklerwerkzeuge mit Konsole, Elements, Debugger und Netzwerk-Ansicht.',
+  },
+  {
+    type: 'multiple',
+    prompt: 'Welche Aussagen über die Entwicklerwerkzeuge sind richtig? (Mehrere Antworten möglich)',
+    options: [
+      ['Die Konsole zeigt Fehlermeldungen mit Dateiname und Zeilennummer.', true],
+      ['Im Bereich „Netzwerk“ siehst du bei einer `fetch()`-Anfrage unter anderem den Statuscode der Antwort.', true],
+      ['Mit Haltepunkten im Debugger kannst du den Code anhalten und Schritt für Schritt ausführen.', true],
+      ['Ein Haltepunkt löscht die markierte Zeile dauerhaft aus dem Code.'],
+      ['Die Entwicklerwerkzeuge funktionieren nur, wenn man ein zusätzliches Programm installiert.'],
+    ],
+    explanation: 'Die Werkzeuge sind in jedem modernen Browser eingebaut. Die Konsole zeigt Fehler, der Netzwerk-Bereich listet Anfragen samt Statuscode, und der Debugger arbeitet mit Haltepunkten. Ein Haltepunkt hält das Programm nur an, er ändert den Code nicht.',
+  },
+  {
+    type: 'single',
+    prompt: L(
+      'Was gibt dieser Code in dieser Reihenfolge aus?',
+      '',
+      '```js',
+      'try {',
+      "  console.log('A');",
+      "  throw new Error('Mist');",
+      "  console.log('B');",
+      '} catch (fehler) {',
+      "  console.log('C');",
+      '} finally {',
+      "  console.log('D');",
+      '}',
+      '```',
+    ),
+    options: [
+      ['A B C D'],
+      ['A C D', true],
+      ['A D'],
+      ['A C'],
+    ],
+    explanation: '`A` wird ausgegeben. Dann wirft `throw` einen Fehler, und das Programm springt sofort in den `catch`-Block (`C`). Die Zeile mit `B` wird übersprungen. `finally` läuft immer, also folgt `D`.',
+  },
+  {
+    type: 'multiple',
+    prompt: 'Welche Aussagen über Fehlerbehandlung in JavaScript sind richtig? (Mehrere Antworten möglich)',
+    options: [
+      ['Der Block `finally` wird ausgeführt, egal ob ein Fehler aufgetreten ist oder nicht.', true],
+      ['Mit `throw new Error(\'Text\')` kannst du selbst einen Fehler auslösen.', true],
+      ['Der `catch`-Block wird immer ausgeführt, auch wenn kein Fehler auftritt.'],
+      ['In `fehler.message` steht die Beschreibung des aufgetretenen Fehlers.', true],
+      ['Ein leerer `catch`-Block ist die beste Art, Fehler zu behandeln.'],
+    ],
+    explanation: '`finally` läuft immer, `throw` löst einen Fehler aus, und `fehler.message` enthält die Beschreibung. Der `catch`-Block läuft nur bei einem Fehler. Ein leerer `catch`-Block verschluckt den Fehler und erschwert die Fehlersuche.',
+  },
+  {
+    type: 'code',
+    prompt: L(
+      'Die Funktion `anzahlErledigt(aufgaben)` soll zählen, wie viele Aufgaben in der Liste erledigt sind (`erledigt: true`). Sie enthält aber einen **Logikfehler** und liefert falsche Ergebnisse.',
+      'Finde und repariere den Fehler. Die Daten in der Liste dürfen dabei nicht verändert werden.',
+    ),
+    starter: L(
+      'function anzahlErledigt(aufgaben) {',
+      '  const erledigte = aufgaben.filter((aufgabe) => aufgabe.erledigt = true);',
+      '  return erledigte.length;',
+      '}',
+    ),
+    solution: L(
+      'function anzahlErledigt(aufgaben) {',
+      '  const erledigte = aufgaben.filter((aufgabe) => aufgabe.erledigt === true);',
+      '  return erledigte.length;',
+      '}',
+    ),
+    tests: [
+      ['Bei einer erledigten und einer offenen Aufgabe ist das Ergebnis 1', 'return anzahlErledigt([{ erledigt: true }, { erledigt: false }]) === 1;'],
+      ['Bei einer leeren Liste ist das Ergebnis 0', 'return anzahlErledigt([]) === 0;'],
+      ['Die Aufgaben in der Liste werden nicht verändert', 'const liste = [{ erledigt: false }, { erledigt: false }]; const n = anzahlErledigt(liste); return n === 0 && liste.every((a) => a.erledigt === false);'],
+    ],
+    explanation: 'In der Bedingung stand ein einzelnes `=`. Das ist eine Zuweisung: Jede Aufgabe wird auf `true` gesetzt und gilt damit als erledigt. Richtig ist der Vergleich mit `===` (oder einfach `aufgabe.erledigt`).',
+  },
+  {
+    type: 'code',
+    prompt: L(
+      'Schreibe eine Funktion `aufgabeErstellen(titel)`, die ein Objekt `{ titel, erledigt: false }` zurückgibt. Der Titel soll dabei mit `trim()` von Leerzeichen am Rand befreit werden.',
+      'Ist der Titel danach leer (oder kein Text), soll die Funktion mit `throw new Error(...)` einen Fehler auslösen.',
+    ),
+    starter: L(
+      'function aufgabeErstellen(titel) {',
+      '  return { titel: titel, erledigt: false };',
+      '}',
+    ),
+    solution: L(
+      'function aufgabeErstellen(titel) {',
+      "  if (typeof titel !== 'string' || titel.trim() === '') {",
+      "    throw new Error('Der Titel darf nicht leer sein.');",
+      '  }',
+      '  return { titel: titel.trim(), erledigt: false };',
+      '}',
+    ),
+    tests: [
+      ['Gibt für einen gültigen Titel ein Objekt zurück und entfernt Leerzeichen am Rand', 'const a = aufgabeErstellen("  Quiz  "); return a.titel === "Quiz" && a.erledigt === false;'],
+      ['Wirft einen Fehler bei einem leeren Titel', 'try { aufgabeErstellen(""); } catch (e) { return e instanceof Error; } return false;'],
+      ['Wirft einen Fehler bei einem Titel, der nur aus Leerzeichen besteht', 'try { aufgabeErstellen("   "); } catch (e) { return e instanceof Error; } return false;'],
+    ],
+    explanation: 'Mit `trim()` entfernst du Leerzeichen am Rand. Ist der Titel danach leer, löst `throw new Error(\'…\')` einen Fehler aus. Der aufrufende Code kann ihn mit `try…catch` abfangen.',
+  },
+];

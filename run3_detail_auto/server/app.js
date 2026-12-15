@@ -24,8 +24,9 @@ const RUNNER_CSP = [
   "default-src 'none'",
   "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
   "style-src 'unsafe-inline'",
-  "img-src data: 'self'",
+  "img-src data: blob: 'self'",
   "connect-src 'self'",
+  "form-action 'none'",
   "frame-ancestors 'self'",
 ].join('; ');
 

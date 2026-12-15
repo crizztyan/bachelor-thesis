@@ -45,7 +45,8 @@ export function testInWorker(code, tests, timeoutMs = 7000) {
 // Erzeugt einen Sandbox-iframe in `container` und wartet, bis er bereit ist.
 function createFrame(container, title, visible) {
   const frame = document.createElement('iframe');
-  frame.setAttribute('sandbox', 'allow-scripts');
+  // allow-forms: submit-Ereignisse müssen feuern; die CSP (form-action 'none') verhindert das tatsächliche Absenden.
+  frame.setAttribute('sandbox', 'allow-scripts allow-forms');
   frame.setAttribute('title', title);
   frame.className = visible ? 'preview-frame' : 'hidden-frame';
   if (!visible) frame.setAttribute('aria-hidden', 'true');

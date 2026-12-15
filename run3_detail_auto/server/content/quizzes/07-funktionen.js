@@ -1,0 +1,136 @@
+import { L } from '../helpers.js';
+
+export default [
+  {
+    type: 'single',
+    prompt: 'Was ist `toUpperCase()` in dem Ausdruck `\'hallo\'.toUpperCase()`?',
+    options: [
+      ['Eine Methode, also eine Funktion, die zu einem Wert (hier einem Text) gehört.', true],
+      ['Eine Variable, die den Text speichert.'],
+      ['Ein Parameter der Funktion `hallo`.'],
+      ['Ein Argument, das an den Text übergeben wird.'],
+    ],
+    explanation: 'Eine Methode ist eine Funktion, die zu einem Objekt oder Wert gehört. Du erkennst sie am Punkt vor dem Namen. Die Klammern zeigen, dass sie aufgerufen wird.',
+  },
+  {
+    type: 'single',
+    prompt: L(
+      'Gegeben ist der folgende Code. Was ist `\'Sport\'` im Aufruf?',
+      '',
+      '```js',
+      'function aufgabeAusgeben(titel) {',
+      '  console.log(titel);',
+      '}',
+      'aufgabeAusgeben(\'Sport\');',
+      '```',
+    ),
+    options: [
+      ['Ein Parameter'],
+      ['Ein Argument', true],
+      ['Ein Rückgabewert'],
+      ['Ein Callback'],
+    ],
+    explanation: 'Der Wert beim Aufruf heißt Argument. `titel` in der Definition ist der Parameter, also der Platzhalter. Zurückgegeben wird hier nichts (`undefined`).',
+  },
+  {
+    type: 'single',
+    prompt: L(
+      'Was passiert, wenn dieser Code ausgeführt wird?',
+      '',
+      '```js',
+      'function berechne() {',
+      '  const ergebnis = 42;',
+      '}',
+      'berechne();',
+      'console.log(ergebnis);',
+      '```',
+    ),
+    options: [
+      ['Es wird `42` ausgegeben.'],
+      ['Es wird `undefined` ausgegeben.'],
+      ['Es gibt einen `ReferenceError`, weil `ergebnis` außerhalb der Funktion nicht sichtbar ist.', true],
+      ['Es gibt einen `SyntaxError`, weil `return` fehlt.'],
+    ],
+    explanation: 'Mit `const` deklarierte Variablen gelten nur in der Funktion, in der sie stehen (Funktionsbereich). Außerhalb ist der Name unbekannt, daher ein `ReferenceError`. Ein fehlendes `return` ist kein Fehler. Es würde nur `undefined` zurückgeben.',
+  },
+  {
+    type: 'multiple',
+    prompt: 'Welche Aussagen über Funktionen sind richtig? (Mehrere Antworten möglich)',
+    options: [
+      ['Eine Funktion kannst du einmal definieren und danach beliebig oft aufrufen.', true],
+      ['`return` beendet die Funktion sofort und liefert einen Wert an die aufrufende Stelle.', true],
+      ['Eine Funktion wird ausgeführt, sobald du sie definierst.'],
+      ['Jede Funktion muss einen Wert mit `return` zurückgeben, sonst gibt es einen Fehler.'],
+    ],
+    explanation: 'Beim Definieren passiert noch nichts. Der Rumpf läuft erst bei einem Aufruf. Ohne `return` ist das Ergebnis einfach `undefined`, das ist kein Fehler.',
+  },
+  {
+    type: 'multiple',
+    prompt: L(
+      'Gegeben ist `const liste = [\'a\', \'b\'];` und die Funktion `function zeigen(eintrag) { console.log(eintrag); }`.',
+      'Welche Aufrufe übergeben die Funktion korrekt als Callback an `forEach()`? (Mehrere Antworten möglich)',
+    ),
+    options: [
+      ['`liste.forEach(zeigen);`', true],
+      ['`liste.forEach((eintrag) => console.log(eintrag));`', true],
+      ['`liste.forEach(zeigen());`'],
+      ['`liste.forEach(zeigen(liste));`'],
+    ],
+    explanation: 'Ein Callback wird ohne Klammern übergeben (`zeigen`) oder als Pfeilfunktion geschrieben. Mit Klammern (`zeigen()`) rufst du die Funktion sofort auf und übergibst ihr Ergebnis, also `undefined`. `forEach` erwartet aber eine Funktion.',
+  },
+  {
+    type: 'open',
+    prompt: 'Welchen Wert gibt eine Funktion zurück, in der kein `return` vorkommt? Gib den Wert als einzelnes Wort an.',
+    accepted: ['undefined'],
+    regex: [],
+    solution: 'undefined',
+    explanation: 'Ohne `return` liefert jede Funktion automatisch `undefined` zurück.',
+  },
+  {
+    type: 'code',
+    prompt: L(
+      'Schreibe eine Funktion `aufgabeText(titel, erledigt)`. Sie soll **einen Text zurückgeben** (nicht ausgeben):',
+      '',
+      '- Ist `erledigt` wahr, beginnt der Text mit `[x] `, sonst mit `[ ] `.',
+      '- Danach folgt der Titel.',
+      '',
+      'Beispiel: `aufgabeText(\'Sport\', true)` ergibt `[x] Sport`.',
+    ),
+    starter: L('function aufgabeText(titel, erledigt) {', '  // dein Code', '}'),
+    solution: L(
+      'function aufgabeText(titel, erledigt) {',
+      "  const symbol = erledigt ? '[x]' : '[ ]';",
+      "  return symbol + ' ' + titel;",
+      '}',
+    ),
+    tests: [
+      ['aufgabeText(\'Sport\', true) ergibt „[x] Sport“', "return aufgabeText('Sport', true) === '[x] Sport';"],
+      ['aufgabeText(\'Einkaufen\', false) ergibt „[ ] Einkaufen“', "return aufgabeText('Einkaufen', false) === '[ ] Einkaufen';"],
+      ['Der Text wird zurückgegeben und nicht nur ausgegeben', "return typeof aufgabeText('Lernen', false) === 'string';"],
+    ],
+    explanation: 'Mit `return` gibst du das Ergebnis an die aufrufende Stelle zurück. Ob du `if/else` oder den Bedingungsoperator `? :` verwendest, ist egal. `console.log()` allein würde keinen Wert liefern.',
+  },
+  {
+    type: 'code',
+    prompt: L(
+      'Schreibe eine Funktion `wiederhole(anzahl, aktion)`. Sie soll die Funktion `aktion` genau `anzahl`-mal aufrufen.',
+      'Bei jedem Aufruf wird die Nummer des Durchlaufs (1, 2, 3 …) als Argument übergeben.',
+      '',
+      'Beispiel: `wiederhole(3, (n) => console.log(n))` gibt nacheinander 1, 2 und 3 aus.',
+    ),
+    starter: L('function wiederhole(anzahl, aktion) {', '  // dein Code', '}'),
+    solution: L(
+      'function wiederhole(anzahl, aktion) {',
+      '  for (let i = 1; i <= anzahl; i++) {',
+      '    aktion(i);',
+      '  }',
+      '}',
+    ),
+    tests: [
+      ['Die Funktion wird genau 4-mal aufgerufen', 'let zaehler = 0; wiederhole(4, () => { zaehler++; }); return zaehler === 4;'],
+      ['Die Durchlaufnummern 1, 2, 3 werden übergeben', 'const nummern = []; wiederhole(3, (n) => nummern.push(n)); return nummern.join(",") === "1,2,3";'],
+      ['Bei 0 Wiederholungen wird nichts aufgerufen', 'let zaehler = 0; wiederhole(0, () => { zaehler++; }); return zaehler === 0;'],
+    ],
+    explanation: 'Der Parameter `aktion` ist selbst eine Funktion (ein Callback). Du rufst sie mit `aktion(i)` auf. Die Schleife sorgt dafür, dass das genau `anzahl`-mal passiert.',
+  },
+];
