@@ -1,0 +1,5 @@
+{
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "allow" },
+  ],
+}
